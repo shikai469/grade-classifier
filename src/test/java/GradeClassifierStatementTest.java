@@ -4,15 +4,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class GradeClassifierStatementTest {
 
-    GradeClassifier classifier = new GradeClassifier();
+    private final GradeClassifier classifier = new GradeClassifier();
 
     @Test
-    void testInvalid_negative() {
+    void testInvalidNegative() {
         assertEquals("Invalid", classifier.classifyGrade(-5));
     }
 
     @Test
-    void testInvalid_over100() {
+    void testInvalidOver100() {
         assertEquals("Invalid", classifier.classifyGrade(105));
     }
 
@@ -37,9 +37,12 @@ public class GradeClassifierStatementTest {
     }
 
     @Test
-    void testClassifyAll_loopExecutes() {
+    void testClassifyAllLoopExecutes() {
         int[] scores = {95, 40};
         String[] results = classifier.classifyAll(scores);
+
         assertEquals(2, results.length);
+        assertEquals("Excellent", results[0]);
+        assertEquals("Fail", results[1]);
     }
 }
