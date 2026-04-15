@@ -5,63 +5,60 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class GradeClassifierPathTest {
 
-    GradeClassifier classifier = new GradeClassifier();
+    private final GradeClassifier classifier = new GradeClassifier();
 
     @Test
-    void path_invalid() {
+    void pathInvalid() {
         assertEquals("Invalid", classifier.classifyGrade(-1));
     }
 
     @Test
-    void path_excellent() {
+    void pathExcellent() {
         assertEquals("Excellent", classifier.classifyGrade(100));
     }
 
     @Test
-    void path_good() {
+    void pathGood() {
         assertEquals("Good", classifier.classifyGrade(75));
     }
 
     @Test
-    void path_average() {
+    void pathAverage() {
         assertEquals("Average", classifier.classifyGrade(50));
     }
 
     @Test
-    void path_fail() {
+    void pathFail() {
         assertEquals("Fail", classifier.classifyGrade(0));
     }
 
     @Test
-    void path_boundary_90() {
+    void pathBoundary90() {
         assertEquals("Excellent", classifier.classifyGrade(90));
     }
 
     @Test
-    void path_boundary_89() {
+    void pathBoundary89() {
         assertEquals("Good", classifier.classifyGrade(89));
     }
 
     @Test
-    void path_boundary_50() {
-        assertEquals("Average", classifier.classifyGrade(50));
-    }
-
-    @Test
-    void path_boundary_49() {
+    void pathBoundary49() {
         assertEquals("Fail", classifier.classifyGrade(49));
     }
 
     @Test
-    void path_loop_zero_times() {
+    void pathLoopZeroTimes() {
         String[] results = classifier.classifyAll(new int[]{});
+
         assertEquals(0, results.length);
     }
 
     @Test
-    void path_loop_multiple_times() {
+    void pathLoopMultipleTimes() {
         int[] scores = {100, 75, 50, 0, -1};
         String[] results = classifier.classifyAll(scores);
+
         assertArrayEquals(
                 new String[]{"Excellent", "Good", "Average", "Fail", "Invalid"},
                 results
