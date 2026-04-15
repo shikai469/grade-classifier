@@ -1,6 +1,5 @@
 public class GradeClassifier {
 
-    // Phương thức có vòng lặp + rẽ nhánh
     public String classifyGrade(int score) {
         if (score < 0 || score > 100) {
             return "Invalid";
@@ -17,8 +16,8 @@ public class GradeClassifier {
 
     public String[] classifyAll(int[] scores) {
         String[] results = new String[scores.length];
-        for (int i = 0; i < scores.length; i++) {   // vòng lặp
-            results[i] = classifyGrade(scores[i]);   // rẽ nhánh bên trong
+        for (int i = 0; i < scores.length; i++) {
+            results[i] = classifyGrade(scores[i]);
         }
         return results;
     }
